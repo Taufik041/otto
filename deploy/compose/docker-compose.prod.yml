@@ -15,6 +15,8 @@
 
 name: otto
 
+# Logs rotate locally. To send them to CloudWatch instead, add docker-compose.cloudwatch.yml
+# (after deploy/terraform is applied; its README, step 7)
 x-logging: &logging
   driver: json-file
   options:

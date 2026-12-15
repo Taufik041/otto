@@ -69,7 +69,8 @@ In **EC2**, click **Launch instance**:
    - **IAM instance profile:** a role with only `AmazonSSMManagedInstanceCore`, nothing else.
      Create one under **IAM** → **Roles** → **Create role** → **AWS service: EC2** if you
      haven't. It's what makes Session Manager work. Backups don't use it: they have their own IAM
-     user, limited to the bucket ("Backups").
+     user, limited to the bucket ("Backups"). (Terraform adopts all of this later and adds
+     CloudWatch's policy to the role: `deploy/terraform/README.md`.)
    - **Credit specification:** **Standard**, so CPU bursts can't add charges.
 8. Click **Launch instance**.
 
@@ -352,6 +353,17 @@ own error page). It also alerts while signups are paused (`OTTO_ACCEPTING=false`
 `"bus":"down"` ("Health and offline workers"): look there when chats don't start but the check is
 green.
 
+### 10. CloudWatch and Sentry
+
+- **CloudWatch:** `deploy/terraform` (its README, "First run"). The stack's logs go to the
+  `/otto/prod` log group, the agent reports memory and disk, and seven alarms email
+  `hello@taufi.dev` (server status with auto-recover and reboot, CPU, CPU credits, memory, disk,
+  error lines). Dashboard: `otto-prod` in CloudWatch. After applying it, switch the logs over with
+  `docker-compose.cloudwatch.yml` (the README's last step).
+- **Sentry:** create a project (platform: Python/FastAPI), and put its DSN in `.env` as
+  `SENTRY_DSN`. The gateway and the worker report errors tagged with the deployed commit
+  (`OTTO_VERSION`) and `component`. Without it, nothing is sent.
+
 ### Stopping and starting the server
 
 - **To pause Otto** (and most of its cost): in **EC2**, select the instance → **Instance state**
@@ -598,7 +610,7 @@ The `backup` service (`deploy/backup/`: `pg_dump` 16, the aws CLI, cron) runs
 #### The bucket and its user
 
 Production's backups go to one S3 bucket, with an **IAM user that can use only that bucket**. Its
-access keys are in `.env`. (The server's instance role has only Session Manager's policy: no S3.)
+access keys are in `.env`. (The server's instance role has Session Manager's and the CloudWatch agent's policies: no S3.)
 
 1. **S3** → **Create bucket**: a name like `otto-backups-<something unique>`, in the server's
    region. Keep **Block all public access** on.

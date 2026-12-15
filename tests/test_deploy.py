@@ -88,3 +88,14 @@ def test_the_worker_waits_for_the_gateway_which_migrates():
     services = compose()["services"]
     assert services["worker"]["depends_on"]["gateway"]["condition"] == "service_healthy"
     assert services["gateway"]["depends_on"]["postgres"]["condition"] == "service_healthy"
+
+
+def test_the_cloudwatch_override_covers_every_service():
+    """docker-compose.cloudwatch.yml (opt-in, after terraform) sends every service's logs to the
+    group terraform creates and alarms on, without ever blocking the app."""
+    override = yaml.safe_load((ROOT / "deploy/compose/docker-compose.cloudwatch.yml").read_text())
+    assert override["services"].keys() == compose()["services"].keys()
+    for name, svc in override["services"].items():
+        assert svc["logging"]["driver"] == "awslogs", name
+        assert svc["logging"]["options"]["awslogs-group"] == "/otto/prod", name
+        assert svc["logging"]["options"]["mode"] == "non-blocking", name

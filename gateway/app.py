@@ -27,6 +27,7 @@ from sqlalchemy.exc import IntegrityError
 from starlette.websockets import WebSocketDisconnect
 
 from brain.bus import bus_call, start_consumer, stop_consumer
+from shared.observability import init_sentry, report
 from gateway import (
     auth,
     errors,
@@ -142,6 +143,7 @@ async def daily(fn):
             await asyncio.to_thread(fn)
         except Exception as e:
             print(f"[gateway] daily {fn.__name__} failed: {e}", flush=True)
+            report(e)
 
 
 @asynccontextmanager
@@ -213,6 +215,7 @@ def _channel():
     return app.state.ch
 
 
+init_sentry("gateway")  # before the app exists, so its request handling is instrumented
 app = FastAPI(title="Otto", lifespan=lifespan, **docs_urls())
 app.include_router(auth.router)
 app.include_router(github_app.router)

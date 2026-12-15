@@ -21,6 +21,7 @@ dependencies = [
     "alembic",
     "argon2-cffi",
     "python-multipart",  # the OAuth2 password form of POST /auth/token
+    "sentry-sdk[fastapi]",  # error reporting, off unless SENTRY_DSN is set (shared/observability.py)
 ]
 
 [project.optional-dependencies]
