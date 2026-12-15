@@ -15,20 +15,13 @@
 
 name: otto
 
-# Logs go to CloudWatch Logs: one group, /otto/prod (deploy/terraform/monitoring.tf makes it,
-# keeps 14 days, and alarms on errors), one stream per container (otto-gateway-1, ...). Docker keeps
-# a local copy too, so `docker compose logs` still works. The server's instance role may write
-# there (terraform: CloudWatchAgentServerPolicy); apply that before deploying this file, or the
-# containers can't start. non-blocking: if CloudWatch is unreachable, lines are buffered (4 MB)
-# and then dropped, never slowing the app down.
+# Logs rotate locally. To send them to CloudWatch instead, add docker-compose.cloudwatch.yml
+# (after deploy/terraform is applied; its README, step 7)
 x-logging: &logging
-  driver: awslogs
+  driver: json-file
   options:
-    awslogs-region: ap-south-1
-    awslogs-group: /otto/prod
-    tag: "{{.Name}}"
-    mode: non-blocking
-    max-buffer-size: 4m
+    max-size: "10m"
+    max-file: "3"
 
 x-backend: &backend
   image: ${OTTO_IMAGE:-ghcr.io/taufik041/otto-backend:main}

@@ -358,8 +358,8 @@ green.
 - **CloudWatch:** `deploy/terraform` (its README, "First run"). The stack's logs go to the
   `/otto/prod` log group, the agent reports memory and disk, and seven alarms email
   `hello@taufi.dev` (server status with auto-recover and reboot, CPU, CPU credits, memory, disk,
-  error lines). Dashboard: `otto-prod` in CloudWatch. Apply it before deploying a commit whose
-  compose file uses the `awslogs` driver.
+  error lines). Dashboard: `otto-prod` in CloudWatch. After applying it, switch the logs over with
+  `docker-compose.cloudwatch.yml` (the README's last step).
 - **Sentry:** create a project (platform: Python/FastAPI), and put its DSN in `.env` as
   `SENTRY_DSN`. The gateway and the worker report errors tagged with the deployed commit
   (`OTTO_VERSION`) and `component`. Without it, nothing is sent.

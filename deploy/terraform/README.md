@@ -64,8 +64,10 @@ You need Terraform 1.10 or newer and an admin profile (not the root user's keys)
 6. CI: set the repo **variable** `AWS_PLAN_ROLE_ARN` to `terraform output -raw github_plan_role_arn`.
    From then on, every pull request touching `deploy/terraform/` gets a plan in its job summary.
 
-7. Only now deploy a commit with the `awslogs` compose file: the containers need the role's new
-   policy and the `/otto/prod` group to start.
+7. Only now switch the stack's logs to CloudWatch: add `-f docker-compose.cloudwatch.yml` after
+   `-f docker-compose.prod.yml` in `deploy/aws/deploy.sh` and in the `otto.service` unit that
+   `deploy/aws/bootstrap.sh` writes (re-run it on the server), then deploy. The containers need the
+   role's new policy and the `/otto/prod` group to start, so never before the apply.
 
 ## Day to day
 

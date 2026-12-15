@@ -1,0 +1,25 @@
+# Sends every service's logs to CloudWatch Logs instead of rotating them locally: one group,
+# /otto/prod, one stream per container (otto-gateway-1, ...). Docker keeps a local copy too, so
+# `docker compose logs` still works. non-blocking: if CloudWatch is unreachable, lines are
+# buffered (4 MB) and then dropped, never slowing the app down.
+#
+# Needs deploy/terraform applied first (the group, and the instance role's permission to write
+# to it), or the containers can't start. How to switch: deploy/terraform/README.md, step 7.
+
+x-cloudwatch: &cloudwatch
+  logging:
+    driver: awslogs
+    options:
+      awslogs-region: ap-south-1
+      awslogs-group: /otto/prod
+      tag: "{{.Name}}"
+      mode: non-blocking
+      max-buffer-size: 4m
+
+services:
+  postgres: *cloudwatch
+  rabbitmq: *cloudwatch
+  gateway: *cloudwatch
+  worker: *cloudwatch
+  cloudflared: *cloudwatch
+  backup: *cloudwatch

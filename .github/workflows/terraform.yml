@@ -40,19 +40,23 @@ jobs:
       - name: fmt
         run: terraform fmt -check -recursive -diff
 
+      - name: validate (no AWS needed)
+        run: |
+          terraform init -input=false -backend=false
+          terraform validate
+
+      # plan needs the OIDC role, which the first `terraform apply` creates (ci.tf): until the repo
+      # variable AWS_PLAN_ROLE_ARN is set, CI stops at validate
       - uses: aws-actions/configure-aws-credentials@v4
+        if: vars.AWS_PLAN_ROLE_ARN != ''
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
           aws-region: ap-south-1
 
-      - name: init
-        run: terraform init -input=false
-
-      - name: validate
-        run: terraform validate
-
       - name: plan
+        if: vars.AWS_PLAN_ROLE_ARN != ''
         run: |
+          terraform init -input=false -reconfigure
           set -o pipefail
           terraform plan -input=false -no-color -lock-timeout=60s | tee plan.txt
           {
