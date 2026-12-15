@@ -1,5 +1,4 @@
-# terraform fmt and validate for deploy/terraform and deploy/grafana, and plan for deploy/terraform,
-# on every pull request that touches them,
+# terraform fmt, validate and plan for deploy/terraform on every pull request that touches it,
 # with the plan in the job summary. Signs in to AWS through OIDC as otto-terraform-plan
 # (deploy/terraform/ci.tf: read-only, plus the state lock), so no AWS keys live in GitHub.
 # Applying is done by hand (deploy/terraform/README.md).
@@ -9,13 +8,11 @@ on:
   pull_request:
     paths:
       - "deploy/terraform/**"
-      - "deploy/grafana/**"
       - ".github/workflows/terraform.yml"
   push:
     branches: [main]
     paths:
       - "deploy/terraform/**"
-      - "deploy/grafana/**"
   workflow_dispatch:
 
 concurrency:
@@ -41,15 +38,9 @@ jobs:
           terraform_wrapper: false
 
       - name: fmt
-        run: terraform fmt -check -recursive -diff . ../grafana
+        run: terraform fmt -check -recursive -diff
 
       - name: validate (no AWS needed)
-        run: |
-          terraform init -input=false -backend=false
-          terraform validate
-
-      - name: validate deploy/grafana
-        working-directory: deploy/grafana
         run: |
           terraform init -input=false -backend=false
           terraform validate

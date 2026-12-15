@@ -1,0 +1,48 @@
+# Grafana OSS in the stack: dashboards over CloudWatch (metrics, and Logs Insights over /otto/prod),
+# provisioned from deploy/grafana (data source + dashboards as files, nothing clicked together).
+#
+# Reached over Tailscale only, like RabbitMQ: it publishes on GRAFANA_BIND (default: RABBITMQ_BIND,
+# the server's Tailscale address), so http://otto-prod:3000 from your tailnet. Never public.
+# Reads CloudWatch with the instance role, so it needs deploy/terraform's grafana_read policy and
+# a metadata hop limit of 2 (containers are one hop further from the metadata service).
+#
+#   docker compose -f docker-compose.prod.yml -f docker-compose.grafana.yml up -d grafana
+
+services:
+  grafana:
+    image: grafana/grafana:${GRAFANA_VERSION:-13.2.0}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      AWS_REGION: ap-south-1
+    volumes:
+      - grafana:/var/lib/grafana
+      - ../grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "${GRAFANA_BIND:-${RABBITMQ_BIND:-127.0.0.1}}:3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 192m
+
+volumes:
+  grafana:

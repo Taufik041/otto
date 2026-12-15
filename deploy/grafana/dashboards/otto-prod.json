@@ -20,7 +20,7 @@
       "title": "CPU",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 4,
@@ -33,7 +33,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -41,7 +41,7 @@
           "metricName": "CPUUtilization",
           "statistic": "Average",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -92,7 +92,7 @@
       "title": "Memory",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 4,
@@ -105,7 +105,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -113,7 +113,7 @@
           "metricName": "mem_used_percent",
           "statistic": "Average",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -164,7 +164,7 @@
       "title": "Disk",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 4,
@@ -177,7 +177,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -185,7 +185,7 @@
           "metricName": "disk_used_percent",
           "statistic": "Maximum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -236,7 +236,7 @@
       "title": "CPU credits",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 4,
@@ -249,7 +249,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -257,7 +257,7 @@
           "metricName": "CPUCreditBalance",
           "statistic": "Minimum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -308,7 +308,7 @@
       "title": "CPU and credits",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -321,7 +321,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -329,7 +329,7 @@
           "metricName": "CPUUtilization",
           "statistic": "Average",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -343,7 +343,7 @@
           "refId": "B",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -351,7 +351,7 @@
           "metricName": "CPUCreditBalance",
           "statistic": "Minimum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -407,7 +407,7 @@
       "title": "Memory and disk",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -420,7 +420,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -428,7 +428,7 @@
           "metricName": "mem_used_percent",
           "statistic": "Average",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -442,7 +442,7 @@
           "refId": "B",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -450,7 +450,7 @@
           "metricName": "disk_used_percent",
           "statistic": "Maximum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -489,7 +489,7 @@
       "title": "Network",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -502,7 +502,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -510,7 +510,7 @@
           "metricName": "NetworkIn",
           "statistic": "Sum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -524,7 +524,7 @@
           "refId": "B",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -532,7 +532,7 @@
           "metricName": "NetworkOut",
           "statistic": "Sum",
           "dimensions": {
-            "InstanceId": "${instance_id}"
+            "InstanceId": "$instance"
           },
           "matchExact": true,
           "metricQueryType": 0,
@@ -571,7 +571,7 @@
       "title": "Error lines",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -584,7 +584,7 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Metrics",
           "region": "default",
@@ -629,7 +629,7 @@
       "title": "Worker jobs per hour (start, chat, resume, retry, review)",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -642,18 +642,18 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Logs",
           "region": "default",
           "logGroups": [
             {
-              "arn": "${log_group_arn}",
-              "name": "${log_group_name}"
+              "arn": "arn:aws:logs:ap-south-1:029006056484:log-group:/otto/prod",
+              "name": "/otto/prod"
             }
           ],
           "logGroupNames": [
-            "${log_group_name}"
+            "/otto/prod"
           ],
           "expression": "fields @timestamp | filter @message like /\\[worker\\] (start|resume|chat|retry|review) session/ | stats count(*) as jobs by bin(1h)",
           "id": "",
@@ -690,7 +690,7 @@
       "title": "Log volume by container",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 8,
@@ -703,18 +703,18 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Logs",
           "region": "default",
           "logGroups": [
             {
-              "arn": "${log_group_arn}",
-              "name": "${log_group_name}"
+              "arn": "arn:aws:logs:ap-south-1:029006056484:log-group:/otto/prod",
+              "name": "/otto/prod"
             }
           ],
           "logGroupNames": [
-            "${log_group_name}"
+            "/otto/prod"
           ],
           "expression": "stats count(*) as lines by @logStream, bin(5m)",
           "id": "",
@@ -752,7 +752,7 @@
       "title": "Latest errors",
       "datasource": {
         "type": "cloudwatch",
-        "uid": "${datasource_uid}"
+        "uid": "otto-cloudwatch"
       },
       "gridPos": {
         "h": 10,
@@ -765,18 +765,18 @@
           "refId": "A",
           "datasource": {
             "type": "cloudwatch",
-            "uid": "${datasource_uid}"
+            "uid": "otto-cloudwatch"
           },
           "queryMode": "Logs",
           "region": "default",
           "logGroups": [
             {
-              "arn": "${log_group_arn}",
-              "name": "${log_group_name}"
+              "arn": "arn:aws:logs:ap-south-1:029006056484:log-group:/otto/prod",
+              "name": "/otto/prod"
             }
           ],
           "logGroupNames": [
-            "${log_group_name}"
+            "/otto/prod"
           ],
           "expression": "fields @timestamp, @logStream, @message | filter @message like /Traceback|ERROR|failed/ | sort @timestamp desc | limit 50",
           "id": ""
@@ -790,5 +790,21 @@
       }
     }
   ],
-  "description": "otto-prod (t3.small, ap-south-1): the server, the compose stack's logs, and the worker's sessions. Queried from CloudWatch."
+  "description": "otto-prod (t3.small, ap-south-1): the server, the compose stack's logs, and the worker's jobs. Queried from CloudWatch by the stack's own Grafana.",
+  "templating": {
+    "list": [
+      {
+        "name": "instance",
+        "label": "Instance",
+        "type": "textbox",
+        "query": "i-0d626594f28f9d96c",
+        "current": {
+          "text": "i-0d626594f28f9d96c",
+          "value": "i-0d626594f28f9d96c"
+        },
+        "hide": 2
+      }
+    ]
+  },
+  "id": null
 }

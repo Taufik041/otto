@@ -36,3 +36,43 @@ resource "aws_iam_instance_profile" "otto_prod" {
   name = "otto-ssm"
   role = aws_iam_role.otto_prod.name
 }
+
+# The stack's Grafana (deploy/compose/docker-compose.grafana.yml) reads CloudWatch as this role:
+# metrics, alarms, and Logs Insights queries. Read-only.
+data "aws_iam_policy_document" "grafana_read" {
+  statement {
+    sid     = "Metrics"
+    actions = [
+      "cloudwatch:DescribeAlarmsForMetric",
+      "cloudwatch:DescribeAlarmHistory",
+      "cloudwatch:DescribeAlarms",
+      "cloudwatch:ListMetrics",
+      "cloudwatch:GetMetricData",
+      "cloudwatch:GetInsightRuleReport",
+    ]
+    resources = ["*"]
+  }
+  statement {
+    sid     = "Logs"
+    actions = [
+      "logs:DescribeLogGroups",
+      "logs:GetLogGroupFields",
+      "logs:StartQuery",
+      "logs:StopQuery",
+      "logs:GetQueryResults",
+      "logs:GetLogEvents",
+    ]
+    resources = ["*"]
+  }
+  statement {
+    sid       = "Lookups"
+    actions   = ["ec2:DescribeTags", "ec2:DescribeInstances", "ec2:DescribeRegions", "tag:GetResources"]
+    resources = ["*"]
+  }
+}
+
+resource "aws_iam_role_policy" "grafana_read" {
+  name   = "grafana-cloudwatch-read"
+  role   = aws_iam_role.otto_prod.id
+  policy = data.aws_iam_policy_document.grafana_read.json
+}

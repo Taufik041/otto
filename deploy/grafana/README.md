@@ -1,50 +1,63 @@
 # Otto's Grafana
 
-A Grafana Cloud stack (free tier) showing `otto-prod` from CloudWatch: one data source, an `Otto`
-folder, and the **Otto · production** dashboard, all in Terraform. Nothing runs on the server for
-it: Grafana queries CloudWatch directly, through a read-only role it assumes
-(`deploy/terraform/grafana_access.tf`), so no AWS keys are stored in Grafana.
+Grafana OSS, self-hosted in the compose stack (`deploy/compose/docker-compose.grafana.yml`), with
+everything it shows defined in this folder:
 
-The dashboard (`dashboards/otto-prod.json.tftpl`):
+| Path | What |
+|---|---|
+| `provisioning/datasources/cloudwatch.yml` | the CloudWatch data source, signed in with the server's instance role (no keys) |
+| `provisioning/dashboards/otto.yml` | loads every JSON in `dashboards/` into an **Otto** folder |
+| `dashboards/otto-prod.json` | the **Otto · production** dashboard |
+
+The dashboard has 11 panels:
 
 | Row | Panels |
 |---|---|
 | Now | CPU, memory, disk, CPU credits |
 | Server | CPU and credits, memory and disk, network |
-| App | error lines, worker jobs per hour (Logs Insights over `/otto/prod`), log volume by container |
+| App | error lines, worker jobs per hour and log volume by container (Logs Insights over `/otto/prod`) |
 | Logs | the latest 50 error lines |
 
-It refreshes every 5 minutes: each refresh is a few CloudWatch API calls, which cost money past the
-free tier's million a month, so keep it slow.
+It refreshes every 5 minutes. Each refresh is a few CloudWatch API calls, which are billed past
+the free tier's million a month, so keep it slow.
 
-## Setting it up
+## Running it
 
-1. **A stack.** Sign up at grafana.com (free), and note the stack's URL (`https://<name>.grafana.net`)
-   and its ID: **Connections → Data sources → Add → CloudWatch → Authentication provider: Grafana
-   Assume Role** shows it as the *External ID*, with Grafana's AWS account ID beside it. Don't save
-   that data source: Terraform makes it.
-2. **The role.** In `deploy/terraform/terraform.tfvars`, set `grafana_external_id` to the stack's
-   ID (and `grafana_aws_account_id`, if the page shows a different account than the default), then
-   `terraform apply` there.
-3. **A token.** In Grafana: **Administration → Users and access → Service accounts → Add**, role
-   Editor, then **Add service account token**. Keep it in your shell only:
+It needs, from `deploy/terraform`: the role's `grafana-cloudwatch-read` policy and the instance's
+metadata hop limit of 2 (Docker containers are one hop further from the metadata service than the
+host). Then, on the server:
+
+1. Add `GRAFANA_ADMIN_PASSWORD` to `deploy/compose/.env`. Grafana stores it the first time it
+   starts; change it later in Grafana itself (or `grafana cli admin reset-admin-password`).
+2. Start it:
 
    ```bash
-   export GRAFANA_AUTH=glsa_...
+   cd /opt/otto/deploy/compose
+   docker compose -f docker-compose.prod.yml -f docker-compose.grafana.yml up -d grafana
    ```
 
-4. **Apply.** Set `grafana_url` in `terraform.tfvars`, then:
+3. Open `http://otto-prod:3000` from a device on your tailnet and sign in as `admin`.
 
-   ```bash
-   cd deploy/grafana
-   terraform init
-   terraform plan -out=tfplan && terraform apply tfplan
-   terraform output dashboard_url
-   ```
+Memory: its 192 MB limit takes the stack's limits to about 1.8 GB of the server's 2 GB. Limits are
+ceilings, not reservations, and the server has 2 GB of swap, but watch the memory panel.
+
+To run it with the rest of the stack, add `-f docker-compose.grafana.yml` to the compose commands
+in `deploy/aws/deploy.sh` and in the `otto.service` unit `deploy/aws/bootstrap.sh` writes.
 
 ## Changing the dashboard
 
-Edit it in Grafana, then **Share → Export → Export for sharing externally: off → Save to file**,
-and copy the panels into `dashboards/otto-prod.json.tftpl`. Put the four `${...}` placeholders
-back where the data source UID, instance ID and log group appear, and apply. The file is the
-source of truth: an edit made only in the UI is overwritten on the next apply.
+The files are the source of truth: the UI can't save over a provisioned dashboard. Edit a copy in
+Grafana (**Save as**), then **Export → Export as JSON** (not "for sharing externally"), replace
+`dashboards/otto-prod.json` with it, set its `uid` back to `otto-prod`, and deploy. Grafana picks
+up the file within a minute.
+
+Locally, without AWS, the same files load into any Grafana:
+
+```bash
+docker run --rm -p 3000:3000 \
+  -v "$PWD/deploy/grafana/provisioning:/etc/grafana/provisioning:ro" \
+  -v "$PWD/deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro" \
+  grafana/grafana:13.2.0
+```
+
+(The panels stay empty there: no AWS credentials.)

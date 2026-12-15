@@ -99,3 +99,34 @@ def test_the_cloudwatch_override_covers_every_service():
         assert svc["logging"]["driver"] == "awslogs", name
         assert svc["logging"]["options"]["awslogs-group"] == "/otto/prod", name
         assert svc["logging"]["options"]["mode"] == "non-blocking", name
+
+
+def test_grafana_is_private_provisioned_and_fits():
+    """docker-compose.grafana.yml: Grafana OSS on the Tailscale address only, with its data source
+    and dashboards from deploy/grafana, and a memory limit that keeps the box inside 2 GB + swap."""
+    import json
+    grafana = yaml.safe_load((ROOT / "deploy/compose/docker-compose.grafana.yml").read_text())["services"]["grafana"]
+    (port,) = grafana["ports"]
+    assert port.startswith("${GRAFANA_BIND:-${RABBITMQ_BIND:-127.0.0.1}}:")  # never 0.0.0.0
+    env = grafana["environment"]
+    assert env["GF_AUTH_ANONYMOUS_ENABLED"] == "false" and env["GF_USERS_ALLOW_SIGN_UP"] == "false"
+    assert "GRAFANA_ADMIN_PASSWORD" in env["GF_SECURITY_ADMIN_PASSWORD"]
+    assert grafana["deploy"]["resources"]["limits"]["memory"] == "192m"
+    mounts = {v.split(":")[1] for v in grafana["volumes"]}
+    assert {"/etc/grafana/provisioning", "/var/lib/grafana/dashboards"} <= mounts
+
+    ds = yaml.safe_load((ROOT / "deploy/grafana/provisioning/datasources/cloudwatch.yml").read_text())
+    (cloudwatch,) = ds["datasources"]
+    assert cloudwatch["jsonData"]["authType"] == "default"  # the instance role: no keys
+    dash = json.loads((ROOT / "deploy/grafana/dashboards/otto-prod.json").read_text())
+    for panel in dash["panels"]:
+        assert panel["datasource"]["uid"] == cloudwatch["uid"], panel["title"]
+        for target in panel["targets"]:
+            assert target["datasource"]["uid"] == cloudwatch["uid"], panel["title"]
+
+
+def test_the_env_example_lists_the_override_files_variables():
+    listed = env_lines()
+    for name in ("docker-compose.grafana.yml",):
+        text = (ROOT / "deploy/compose" / name).read_text()
+        assert set(re.findall(r"\$\{([A-Z0-9_]+)", text)) - {"RABBITMQ_BIND"} <= listed.keys(), name
