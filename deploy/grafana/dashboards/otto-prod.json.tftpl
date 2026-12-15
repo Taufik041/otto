@@ -1,0 +1,794 @@
+{
+  "title": "Otto · production",
+  "uid": "otto-prod",
+  "tags": [
+    "otto",
+    "cloudwatch"
+  ],
+  "timezone": "browser",
+  "refresh": "5m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "CPU",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "CPUUtilization",
+          "statistic": "Average",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "CPU"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "area"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 60
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Memory",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "CWAgent",
+          "metricName": "mem_used_percent",
+          "statistic": "Average",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Memory"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "area"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Disk",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "CWAgent",
+          "metricName": "disk_used_percent",
+          "statistic": "Maximum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Disk"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "area"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 75
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "CPU credits",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "CPUCreditBalance",
+          "statistic": "Minimum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Credits"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "area"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 20
+              },
+              {
+                "color": "green",
+                "value": 60
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "CPU and credits",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "CPUUtilization",
+          "statistic": "Average",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "CPU %"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "CPUCreditBalance",
+          "statistic": "Minimum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Credits"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Credits"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Memory and disk",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "CWAgent",
+          "metricName": "mem_used_percent",
+          "statistic": "Average",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Memory %"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "CWAgent",
+          "metricName": "disk_used_percent",
+          "statistic": "Maximum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Disk %"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Network",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "NetworkIn",
+          "statistic": "Sum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "In"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "AWS/EC2",
+          "metricName": "NetworkOut",
+          "statistic": "Sum",
+          "dimensions": {
+            "InstanceId": "${instance_id}"
+          },
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Out"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Error lines",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Metrics",
+          "region": "default",
+          "namespace": "Otto",
+          "metricName": "LogErrors",
+          "statistic": "Sum",
+          "dimensions": {},
+          "matchExact": true,
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "period": "",
+          "id": "",
+          "expression": "",
+          "label": "Errors"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Worker jobs per hour (start, chat, resume, retry, review)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Logs",
+          "region": "default",
+          "logGroups": [
+            {
+              "arn": "${log_group_arn}",
+              "name": "${log_group_name}"
+            }
+          ],
+          "logGroupNames": [
+            "${log_group_name}"
+          ],
+          "expression": "fields @timestamp | filter @message like /\\[worker\\] (start|resume|chat|retry|review) session/ | stats count(*) as jobs by bin(1h)",
+          "id": "",
+          "statsGroups": [
+            "bin(1h)"
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Log volume by container",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Logs",
+          "region": "default",
+          "logGroups": [
+            {
+              "arn": "${log_group_arn}",
+              "name": "${log_group_name}"
+            }
+          ],
+          "logGroupNames": [
+            "${log_group_name}"
+          ],
+          "expression": "stats count(*) as lines by @logStream, bin(5m)",
+          "id": "",
+          "statsGroups": [
+            "@logStream",
+            "bin(5m)"
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "logs",
+      "title": "Latest errors",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "${datasource_uid}"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "${datasource_uid}"
+          },
+          "queryMode": "Logs",
+          "region": "default",
+          "logGroups": [
+            {
+              "arn": "${log_group_arn}",
+              "name": "${log_group_name}"
+            }
+          ],
+          "logGroupNames": [
+            "${log_group_name}"
+          ],
+          "expression": "fields @timestamp, @logStream, @message | filter @message like /Traceback|ERROR|failed/ | sort @timestamp desc | limit 50",
+          "id": ""
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      }
+    }
+  ],
+  "description": "otto-prod (t3.small, ap-south-1): the server, the compose stack's logs, and the worker's sessions. Queried from CloudWatch."
+}

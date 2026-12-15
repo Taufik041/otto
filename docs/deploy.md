@@ -360,6 +360,10 @@ green.
   `hello@taufi.dev` (server status with auto-recover and reboot, CPU, CPU credits, memory, disk,
   error lines). Dashboard: `otto-prod` in CloudWatch. After applying it, switch the logs over with
   `docker-compose.cloudwatch.yml` (the README's last step).
+- **Grafana:** `deploy/grafana` (its README). A Grafana Cloud stack reads CloudWatch through a
+  read-only role it assumes, and shows the **Otto · production** dashboard: the server, error
+  lines, worker jobs per hour, and the latest errors from the logs. Dashboard and data source are
+  Terraform.
 - **Sentry:** create a project (platform: Python/FastAPI), and put its DSN in `.env` as
   `SENTRY_DSN`. The gateway and the worker report errors tagged with the deployed commit
   (`OTTO_VERSION`) and `component`. Without it, nothing is sent.

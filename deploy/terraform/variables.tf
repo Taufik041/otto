@@ -58,3 +58,15 @@ variable "account_id" {
   description = "The AWS account (import IDs need it as a plain value, known before any API call)"
   type        = string
 }
+
+variable "grafana_external_id" {
+  description = "The Grafana Cloud stack's ID (its CloudWatch data source page shows it as the external ID); empty: no Grafana role"
+  type        = string
+  default     = ""
+}
+
+variable "grafana_aws_account_id" {
+  description = "The AWS account Grafana Cloud assumes roles from (shown on the same page)"
+  type        = string
+  default     = "008923505280"
+}

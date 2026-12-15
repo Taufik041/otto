@@ -13,6 +13,7 @@ outside AWS (docs/deploy.md).
 | `budget.tf` | `otto-monthly` |
 | `monitoring.tf` | log group, error metric, agent (through SSM), 7 alarms → email, dashboard |
 | `ci.tf` | GitHub OIDC and the read-only `otto-terraform-plan` role |
+| `grafana_access.tf` | the read-only role Grafana Cloud assumes (`deploy/grafana`) |
 | `imports.tf` | adopts what was made by hand on launch day |
 
 Not here on purpose: `otto-sandbox-test`, the account's other budgets, and access keys (their
