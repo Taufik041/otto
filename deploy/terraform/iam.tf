@@ -41,7 +41,7 @@ resource "aws_iam_instance_profile" "otto_prod" {
 # metrics, alarms, and Logs Insights queries. Read-only.
 data "aws_iam_policy_document" "grafana_read" {
   statement {
-    sid     = "Metrics"
+    sid = "Metrics"
     actions = [
       "cloudwatch:DescribeAlarmsForMetric",
       "cloudwatch:DescribeAlarmHistory",
@@ -53,7 +53,7 @@ data "aws_iam_policy_document" "grafana_read" {
     resources = ["*"]
   }
   statement {
-    sid     = "Logs"
+    sid = "Logs"
     actions = [
       "logs:DescribeLogGroups",
       "logs:GetLogGroupFields",
