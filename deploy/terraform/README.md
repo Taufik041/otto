@@ -8,7 +8,7 @@ outside AWS (docs/deploy.md).
 | File | What |
 |---|---|
 | `compute.tf` | `otto-prod` (t3.small) and `otto-no-inbound` |
-| `iam.tf` | the server's role: Session Manager, plus the CloudWatch agent's policy |
+| `iam.tf` | the server's role: Session Manager, the CloudWatch agent's policy, Grafana's read access |
 | `backups.tf` | the pg_dump bucket and the `otto-backup` user |
 | `budget.tf` | `otto-monthly` |
 | `monitoring.tf` | log group, error metric, agent (through SSM), 7 alarms → email, dashboard |

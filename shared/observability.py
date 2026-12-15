@@ -9,6 +9,7 @@ for tasks). The services also catch errors on purpose and carry on (a failed ses
 that will try again tomorrow): those call report(e), so they still show up.
 """
 import os
+from contextlib import suppress
 
 import sentry_sdk
 
@@ -34,7 +35,5 @@ def init_sentry(component: str, env=os.environ) -> bool:
 
 def report(exc: BaseException) -> None:
     """Send an error the caller caught and is carrying on from. Never raises."""
-    try:
+    with suppress(Exception):
         sentry_sdk.capture_exception(exc)
-    except Exception:
-        pass

@@ -27,7 +27,6 @@ from sqlalchemy.exc import IntegrityError
 from starlette.websockets import WebSocketDisconnect
 
 from brain.bus import bus_call, start_consumer, stop_consumer
-from shared.observability import init_sentry, report
 from gateway import (
     auth,
     errors,
@@ -60,6 +59,7 @@ from shared.bus import (
 from shared.db import get_db, get_engine, init_db
 from shared.events import append_event, client_message_seq, load_events, redact
 from shared.models import User, as_utc, utcnow
+from shared.observability import init_sentry, report
 from shared.sessions import (
     ACTIVE,
     attach_repo,

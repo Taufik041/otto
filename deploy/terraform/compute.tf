@@ -19,6 +19,13 @@ resource "aws_instance" "otto_prod" {
     volume_size = 30
   }
 
+  # IMDSv2 only; a hop limit of 2 lets containers (the stack's Grafana) reach the role's credentials
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
   tags = {
     Name = "otto-prod"
   }

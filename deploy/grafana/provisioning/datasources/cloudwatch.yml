@@ -1,0 +1,15 @@
+# Loaded by Grafana at start (docker-compose.grafana.yml mounts it). CloudWatch is read with the
+# server's own instance role (deploy/terraform/iam.tf, "grafana_read"): the AWS SDK's default chain
+# finds it through the instance metadata service, so there are no keys anywhere.
+apiVersion: 1
+
+datasources:
+  - name: CloudWatch
+    uid: otto-cloudwatch
+    type: cloudwatch
+    access: proxy
+    isDefault: true
+    editable: false
+    jsonData:
+      authType: default
+      defaultRegion: ap-south-1
