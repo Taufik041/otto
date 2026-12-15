@@ -44,12 +44,9 @@ data "aws_iam_policy_document" "backup_bucket" {
   }
 }
 
-resource "aws_iam_policy" "backup_bucket" {
+# inline on the user, as it was made on launch day
+resource "aws_iam_user_policy" "backup_bucket" {
   name   = "otto-backup-bucket"
+  user   = aws_iam_user.backup.name
   policy = data.aws_iam_policy_document.backup_bucket.json
-}
-
-resource "aws_iam_user_policy_attachment" "backup_bucket" {
-  user       = aws_iam_user.backup.name
-  policy_arn = aws_iam_policy.backup_bucket.arn
 }

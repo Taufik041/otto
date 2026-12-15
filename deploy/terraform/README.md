@@ -45,7 +45,7 @@ You need Terraform 1.10 or newer and an admin profile (not the root user's keys)
    terraform plan -out=tfplan
    ```
 
-   The 12 `import` lines adopt existing resources. Expect **no destroy and no replace**: the
+   The 11 `import` lines adopt existing resources. Expect **no destroy and no replace**: the
    server and the bucket have `prevent_destroy`, so a plan that would replace either one fails
    rather than run. Expected changes:
    - tags added (`Project`, `ManagedBy`, `Repo`) to the imported resources

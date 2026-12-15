@@ -51,13 +51,8 @@ import {
 }
 
 import {
-  to = aws_iam_policy.backup_bucket
-  id = "arn:aws:iam::${var.account_id}:policy/otto-backup-bucket"
-}
-
-import {
-  to = aws_iam_user_policy_attachment.backup_bucket
-  id = "otto-backup/arn:aws:iam::${var.account_id}:policy/otto-backup-bucket"
+  to = aws_iam_user_policy.backup_bucket
+  id = "otto-backup:otto-backup-bucket"
 }
 
 import {
