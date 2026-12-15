@@ -24,6 +24,7 @@ from shared.bus import (
     results_queue,
     reviewed_job,
 )
+from shared.observability import init_sentry, report
 from shared.sessions import get_session, transition
 
 
@@ -113,6 +114,7 @@ async def handle(conn, msg, slots):
                 print(f"[worker] session {sid} was deleted", flush=True)
                 return
             traceback.print_exc()
+            report(sys.exc_info()[1])
             transition(sid, "failed", {"running"})  # the loop has usually done this already
         row = get_session(sid)
         print(f"[worker] session {sid} {'was deleted' if row is None else 'is ' + row.status}", flush=True)
@@ -140,6 +142,7 @@ async def consume(conn, queue, concurrency):
 
 
 async def main():
+    init_sentry("worker")
     connect_db()
     conn = await connect_with_backoff(connect_robust, config.BUS_URL, "worker")
     try:

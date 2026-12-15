@@ -1,6 +1,6 @@
 """The production packaging stays in step with the code: deploy/compose/.env.prod.example lists
 every variable (with no values), and docker-compose.prod.yml keeps its promises (nothing public,
-memory that fits 2 GB, log rotation, healthchecks, restarts)."""
+memory that fits 2 GB, logs shipped to CloudWatch, healthchecks, restarts)."""
 import re
 from pathlib import Path
 
@@ -67,12 +67,15 @@ def test_nothing_is_published_publicly():
             assert host.startswith(("127.0.0.1", "${RABBITMQ_BIND:-127.0.0.1}")), (name, port)
 
 
-def test_every_service_restarts_rotates_logs_and_fits_2_gb():
+def test_every_service_restarts_ships_logs_to_cloudwatch_and_fits_2_gb():
     services = compose()["services"]
     total = 0
     for name, svc in services.items():
         assert svc["restart"] == "unless-stopped", name
-        assert svc["logging"]["options"] == {"max-size": "10m", "max-file": "3"}, name
+        assert svc["logging"]["driver"] == "awslogs", name
+        opts = svc["logging"]["options"]
+        assert opts["awslogs-group"] == "/otto/prod", name  # the group terraform creates and alarms on
+        assert opts["mode"] == "non-blocking", name  # CloudWatch being down never slows the app
         limit = svc["deploy"]["resources"]["limits"]["memory"]
         total += int(limit[:-1]) * MIB[limit[-1]]
     assert total <= 1700  # MiB: the rest of 2 GB is the system's
