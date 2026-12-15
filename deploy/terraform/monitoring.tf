@@ -45,10 +45,10 @@ resource "aws_cloudwatch_log_metric_filter" "errors" {
 
 # AmazonCloudWatch-*: the name CloudWatchAgentServerPolicy lets the server read
 resource "aws_ssm_parameter" "cloudwatch_agent" {
-  name  = "AmazonCloudWatch-otto"
-  type  = "String"
+  name = "AmazonCloudWatch-otto"
+  type = "String"
   value = jsonencode({
-    agent   = { metrics_collection_interval = 60 }
+    agent = { metrics_collection_interval = 60 }
     metrics = {
       append_dimensions = { InstanceId = "$${aws:InstanceId}" }
       # also publish each metric with InstanceId alone, which is what the alarms watch
@@ -213,8 +213,8 @@ resource "aws_cloudwatch_dashboard" "otto" {
       {
         type = "metric", x = 0, y = 0, width = 12, height = 6
         properties = {
-          title   = "CPU and credits"
-          region  = var.region
+          title  = "CPU and credits"
+          region = var.region
           metrics = [
             ["AWS/EC2", "CPUUtilization", "InstanceId", aws_instance.otto_prod.id],
             ["AWS/EC2", "CPUCreditBalance", "InstanceId", aws_instance.otto_prod.id, { yAxis = "right" }],
@@ -224,8 +224,8 @@ resource "aws_cloudwatch_dashboard" "otto" {
       {
         type = "metric", x = 12, y = 0, width = 12, height = 6
         properties = {
-          title   = "Memory and disk (%)"
-          region  = var.region
+          title  = "Memory and disk (%)"
+          region = var.region
           metrics = [
             ["CWAgent", "mem_used_percent", "InstanceId", aws_instance.otto_prod.id],
             ["CWAgent", "disk_used_percent", "InstanceId", aws_instance.otto_prod.id],
