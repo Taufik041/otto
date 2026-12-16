@@ -1,0 +1,71 @@
+# The Go runner (runner-go/): gofmt, vet, tests with the race detector, and the parity test that
+# runs every handler in both runners on the same actions and compares the results
+# (tests/test_runner_go_parity.py). The sandbox image builds the binary (infra/sandbox.Dockerfile).
+name: go
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "runner-go/**"
+      - "runner/**"
+      - "shared/bus.py"
+      - "tests/test_runner_go_parity.py"
+      - ".github/workflows/go.yml"
+  pull_request:
+    paths:
+      - "runner-go/**"
+      - "runner/**"
+      - "shared/bus.py"
+      - "tests/test_runner_go_parity.py"
+      - ".github/workflows/go.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: go-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: runner-go
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: runner-go/go.mod
+          cache-dependency-path: runner-go/go.sum
+
+      - name: gofmt
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+
+      - name: modules (checked against go.sum)
+        run: go mod verify
+
+      - name: vet
+        run: go vet ./...
+
+      - name: test
+        run: go test -race -count=1 ./...
+
+      - name: build
+        run: CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/otto-runner" ./cmd/otto-runner
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: parity with the Python runner
+        working-directory: .
+        env:
+          OTTO_RUNNER_GO_BIN: ${{ runner.temp }}/otto-runner
+        run: |
+          sudo apt-get install -y -q ripgrep >/dev/null
+          pip install -q -e ".[dev]"
+          python -m pytest -q tests/test_runner_go_parity.py

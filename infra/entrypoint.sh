@@ -41,5 +41,9 @@ if [ -f /workspace/pyproject.toml ] || [ -f /workspace/setup.py ]; then
     pip install --user -e /workspace 2>/dev/null || true
 fi
 
-# 3. Hand off to the runner (replaces this shell as PID 1).
+# 3. Hand off to the runner (replaces this shell as PID 1): the Go binary (runner-go/) when the
+#    orchestrator asks for it, else the Python one. Both speak the same bus contract.
+if [ "${OTTO_RUNNER:-python}" = go ]; then
+    exec /app/otto-runner
+fi
 exec python -m runner.main

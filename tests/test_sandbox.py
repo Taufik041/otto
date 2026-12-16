@@ -122,6 +122,13 @@ def test_job_spec_limits_the_pod_lifetime(jobs, monkeypatch):
     assert env_of(jobs[0])["SANDBOX_IDLE_MINUTES"] == "2.5"
 
 
+@pytest.mark.parametrize("impl", ["python", "go"])
+def test_the_job_says_which_runner_to_start(jobs, monkeypatch, impl):
+    monkeypatch.setattr(config, "SANDBOX_RUNNER", impl)
+    sandbox.create_sandbox("s1", "https://github.com/o/r")
+    assert env_of(jobs[0])["OTTO_RUNNER"] == impl
+
+
 def job(succeeded=None, failed=None, conditions=None, deleting=False):
     return NS(metadata=NS(name="otto-s1", deletion_timestamp="now" if deleting else None),
               status=NS(active=None, succeeded=succeeded, failed=failed, conditions=conditions))
