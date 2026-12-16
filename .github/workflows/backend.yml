@@ -20,6 +20,7 @@ on:
       - "tests/**"
       - "deploy/**"
       - "infra/sandbox.Dockerfile"
+      - "runner-go/**"
       - "infra/entrypoint.sh"
       - "pyproject.toml"
       - ".dockerignore"

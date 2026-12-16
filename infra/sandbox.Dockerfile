@@ -1,3 +1,11 @@
+# the Go runner (runner-go/): one static binary, no runtime needed in the image
+FROM golang:1.24 AS gorunner
+WORKDIR /src
+COPY runner-go/go.mod runner-go/go.sum ./
+RUN go mod download && go mod verify
+COPY runner-go/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /otto-runner ./cmd/otto-runner
+
 FROM python:3.12-slim AS base
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git ripgrep ca-certificates \
@@ -17,6 +25,7 @@ RUN useradd -m -u 1000 otto
 COPY shared/ /app/shared/
 COPY runner/ /app/runner/
 COPY infra/entrypoint.sh /app/entrypoint.sh
+COPY --from=gorunner /otto-runner /app/otto-runner
 ENV PYTHONPATH=/app
 
 # root owns /app; otto can read+execute but NOT write

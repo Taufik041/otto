@@ -90,6 +90,7 @@ def create_sandbox(session_id: str, repo_url: str, installation_id: int | None =
         client.V1EnvVar(name="SESSION_ID", value=session_id),
         client.V1EnvVar(name="REPO_URL", value=repo_url),
         client.V1EnvVar(name="SANDBOX_IDLE_MINUTES", value=str(config.SANDBOX_IDLE_MINUTES)),
+        client.V1EnvVar(name="OTTO_RUNNER", value=config.SANDBOX_RUNNER),  # infra/entrypoint.sh picks it
     ]
     if token:
         env.append(client.V1EnvVar(name="GITHUB_TOKEN", value=token))
